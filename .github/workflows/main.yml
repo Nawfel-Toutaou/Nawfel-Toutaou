@@ -1,0 +1,19 @@
+name: Workflow PR Only
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  pr_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show message
+        run: echo "This workflow runs ONLY when a Pull Request is created!"
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: List files
+        run: ls -la
+        
